@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<strings>
+    <string name="v02d86061e404205e46848f3d" value="vi"/>
+    <string name="vcb1b20c8e3656999bd9a23c0" value="Đồng hồ"/>
+    <string name="vc364120ef0bfa8642b503632" value="Lịch"/>
+    <string name="vb62f48b2452c09252cf37809" value="Âm lịch"/>
+    <string name="vd6d935ce331b0661df974bf0" value="Nhuận "/>
+    <string name="ve731796417646076b486bc30" value="T2"/>
+    <string name="v78a0f88a39b67dbc510555f4" value="T3"/>
+    <string name="v0f1fd90fd2c7892e137c726c" value="T4"/>
+    <string name="vc37eefd35c37faafab7432b8" value="T5"/>
+    <string name="v4a45de32c8b95ac50fc45778" value="T6"/>
+    <string name="v68c50f9042cc4c376d5d8460" value="T7"/>
+    <string name="v750b60eaa27a962b7620730f" value="CN"/>
+    <string name="v3e5e8cf74e72e7097a05a02f" value="Th1"/>
+    <string name="va4e058257d6649840893ee8d" value="Th2"/>
+    <string name="vce1aa179b39982936c1b60fe" value="Th3"/>
+    <string name="v219b680effbeccc7f870af3b" value="Th4"/>
+    <string name="vb5e005e6c03088e30fca83d4" value="Th5"/>
+    <string name="v3a084a570182cc14098a789c" value="Th6"/>
+    <string name="veb7f6871b93ccc17817286cb" value="Th7"/>
+    <string name="v06c75ed40a0d3db0560def12" value="Th8"/>
+    <string name="vc169332d9b574c06d536dfb2" value="Th9"/>
+    <string name="v72acd8af84eadba5617e860d" value="Th10"/>
+    <string name="v109ecdbe3adb854f643cbc63" value="Th11"/>
+    <string name="ve4cc812f691d1988cf9e78f0" value="Th12"/>
+</strings>

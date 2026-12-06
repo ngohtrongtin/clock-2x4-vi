@@ -1,0 +1,2019 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Clock
+	version="1"
+	type="awesome"
+	screenWidth="1080"
+	frameRate="60"
+	useVariableUpdater="DateTime.Minute"
+	useHardwareCanvas="true">
+	<!-- Thiết kế hình ảnh sáng tạo: Kronos; Hỗ trợ kỹ thuật: MonetCarlos. -->
+	<!-- Thời gian biên dịch gói nền: 2025/10 -->
+	<!-- Văn bản được tải từ strings/ theo ngôn ngữ hệ thống; hỗ trợ 16 ngôn ngữ đã chọn; chữ số Ả Rập theo tùy chọn hệ thống. -->
+	<!-- Tài nguyên chỉ gồm kính RGBA và glyph trắng; không bao gồm hình nền màn hình chính. -->
+	<!-- Vạch chia cố định ở mép hình vuông bo tròn; hiệu ứng sáng chạy theo chiều kim đồng hồ, chu kỳ 12 giây. -->
+	<!-- Tông màu hình nền: 0 tối, 1 sáng; theo hình nền thời gian thực, không trộn với chế độ tối hệ thống. -->
+	<Var
+		name="v9a0d668bd92c4f15b218e5a9"
+		expression="eq(#applied_light_wallpaper,1)" />
+	<Var
+		name="v5a19e3eadfd2374a6b376e0e"
+		type="string"
+		expression="ifelse(#v9a0d668bd92c4f15b218e5a9,'#FF172B3D','#FFFFFFFF')" />
+	<Var
+		name="v938b6c1cb70c18b39fc5df0a"
+		type="string"
+		expression="ifelse(#v9a0d668bd92c4f15b218e5a9,'#FFFFFFFF','#FF315B86')" />
+	<Var name="v9d3ff2da03505cab6ddd7997">
+		<VariableAnimation
+			loop="true"
+			initPause="false">
+			<Item
+				time="0"
+				value="0" />
+			<Item
+				time="12000"
+				value="6.283185307179586" />
+		</VariableAnimation>
+	</Var>
+	<!-- Tiêu đề thứ và tất cả ngày dùng chung một bộ tâm cột để tránh lệch hàng. -->
+	<Var
+		name="v08d45bf9c16a6ef783bf5514"
+		expression="568" />
+	<Var
+		name="vb0f273b978ab970d10e34b30"
+		expression="53" />
+	<Var
+		name="v34d5e425431de48895c868e6"
+		expression="min(max(0,#view_width) / 964, max(0,#view_height) / 456)" />
+	<!-- month là 0~11; day_of_week: Chủ nhật=1, Thứ hai=2. -->
+	<Var
+		name="vb56d4798cc6f71fb86908d4e"
+		type="number[]"
+		values="31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31" />
+	<Var
+		name="vbe461788b7040f286928a61f"
+		expression="eq(#year%400, 0) + (eq(#year%4, 0) * ne(#year%100, 0))" />
+	<Var
+		name="v88a3daf9aeda4306a2483724"
+		expression="#vb56d4798cc6f71fb86908d4e[#month] + eq(#month, 1) * #vbe461788b7040f286928a61f" />
+	<Var
+		name="v23d15f0398b63f8734a4230c"
+		expression="((#day_of_week + 5)%7 - (#date - 1)%7 + 7)%7" />
+	<Var
+		name="vca4b75d1e38f3fb3ac21b2b7"
+		expression="int((#v23d15f0398b63f8734a4230c + #v88a3daf9aeda4306a2483724 + 6) / 7)" />
+	<Var
+		name="v193d37a77f93992f2d001623"
+		expression="ifelse(#vca4b75d1e38f3fb3ac21b2b7 == 6, 43, 50)" />
+	<Var
+		name="ve90b22864b25a4ca4d987982"
+		expression="ifelse(#vca4b75d1e38f3fb3ac21b2b7 == 6, 164, 174)" />
+	<Var
+		name="vcc27da0f8cc4e2bc34b1a1c7"
+		type="string"
+		expression="ifelse(#month == 0, @v3e5e8cf74e72e7097a05a02f, #month == 1, @va4e058257d6649840893ee8d, #month == 2, @vce1aa179b39982936c1b60fe, #month == 3, @v219b680effbeccc7f870af3b, #month == 4, @vb5e005e6c03088e30fca83d4, #month == 5, @v3a084a570182cc14098a789c, #month == 6, @veb7f6871b93ccc17817286cb, #month == 7, @v06c75ed40a0d3db0560def12, #month == 8, @vc169332d9b574c06d536dfb2, #month == 9, @v72acd8af84eadba5617e860d, #month == 10, @v109ecdbe3adb854f643cbc63, @ve4cc812f691d1988cf9e78f0)" />
+	<Var
+		name="vd6dd42c4678be13323ad1b62"
+		type="string"
+		expression="ifelse(#month_lunar == 0, '正', #month_lunar == 1, '二', #month_lunar == 2, '三', #month_lunar == 3, '四', #month_lunar == 4, '五', #month_lunar == 5, '六', #month_lunar == 6, '七', #month_lunar == 7, '八', #month_lunar == 8, '九', #month_lunar == 9, '十', #month_lunar == 10, '十一', '十二')" />
+	<Var
+		name="v46b97dc99226f4231f744b09"
+		type="string"
+		expression="ifelse(#date_lunar - 1 == 0, '初一', #date_lunar - 1 == 1, '初二', #date_lunar - 1 == 2, '初三', #date_lunar - 1 == 3, '初四', #date_lunar - 1 == 4, '初五', #date_lunar - 1 == 5, '初六', #date_lunar - 1 == 6, '初七', #date_lunar - 1 == 7, '初八', #date_lunar - 1 == 8, '初九', #date_lunar - 1 == 9, '初十', #date_lunar - 1 == 10, '十一', #date_lunar - 1 == 11, '十二', #date_lunar - 1 == 12, '十三', #date_lunar - 1 == 13, '十四', #date_lunar - 1 == 14, '十五', #date_lunar - 1 == 15, '十六', #date_lunar - 1 == 16, '十七', #date_lunar - 1 == 17, '十八', #date_lunar - 1 == 18, '十九', #date_lunar - 1 == 19, '二十', #date_lunar - 1 == 20, '廿一', #date_lunar - 1 == 21, '廿二', #date_lunar - 1 == 22, '廿三', #date_lunar - 1 == 23, '廿四', #date_lunar - 1 == 24, '廿五', #date_lunar - 1 == 25, '廿六', #date_lunar - 1 == 26, '廿七', #date_lunar - 1 == 27, '廿八', #date_lunar - 1 == 28, '廿九', '三十')" />
+	<Var
+		name="v35cfcf4c2ca9490d6a35b855"
+		type="number"
+		expression="eqs(@v02d86061e404205e46848f3d, 'ar') + eqs(@v02d86061e404205e46848f3d, 'ug')" />
+	<Var
+		name="v89ff7645b27fa1c6c04a3da5"
+		type="string"
+		expression="ifelse(eqs(@v02d86061e404205e46848f3d, 'zh'), formatFloat('%.0f', #month + 1) + '月 | ' + ifelse(#month_lunar_leap, @vd6d935ce331b0661df974bf0, '') + @vd6dd42c4678be13323ad1b62 + '月' + @v46b97dc99226f4231f744b09, eqs(@v02d86061e404205e46848f3d, 'vi'), @vcc27da0f8cc4e2bc34b1a1c7 + ' | ' + @vb62f48b2452c09252cf37809 + ' ' + formatFloat('%.0f', #date_lunar) + '/' + formatFloat('%.0f', #month_lunar + 1) + ifelse(#month_lunar_leap, ' nhuận', ''), ifelse(#v35cfcf4c2ca9490d6a35b855, '‏', '') + @vcc27da0f8cc4e2bc34b1a1c7 + ' | ' + @vb62f48b2452c09252cf37809 + ' ' + ifelse(#month_lunar_leap, @vd6d935ce331b0661df974bf0, '') + '⁦' + formatFloat('%.0f', #month_lunar + 1) + '/' + formatFloat('%.0f', #date_lunar) + '⁩')" />
+	<!-- Tự co giãn theo kích thước view thực tế, giữ lề tối thiểu 8 đơn vị thiết kế quanh thẻ. -->
+	<Var name="mythos_hour" expression="ifelse(#time_format,#hour24,ifelse(#hour12,#hour12,12))" />
+	<Var name="mythos_digit_family" type="string" expression="ifelse(eqs(formatFloat('%.0f',0),'٠'),'arab',eqs(formatFloat('%.0f',0),'۰'),'arabext',eqs(formatFloat('%.0f',0),'༠'),'tibt',eqs(formatFloat('%.0f',0),'๐'),'thai','')" />
+	<Group
+		x="(#view_width - 948 * #v34d5e425431de48895c868e6) / 2"
+		y="(#view_height - 440 * #v34d5e425431de48895c868e6) / 2"
+		scale="#v34d5e425431de48895c868e6">
+		<Image
+			src="glass/glass_panel.png"
+			x="0"
+			y="0"
+			w="440"
+			h="440"
+			antiAlias="true" />
+		<Group name="v398ee188a6318367bb4ccbb0">
+			<Image
+				name="v2fbc60496972bf938459b31a"
+				src="glass/tick.png"
+				x="216.0000"
+				y="24.0000"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="0.000000"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(1.570796326795 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vc4f8d4051217099c5860f65d"
+				src="glass/tick.png"
+				x="238.3075"
+				y="23.9585"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="6.838981"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(1.675516081915 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v946262ed5f466fa5f13cd623"
+				src="glass/tick.png"
+				x="260.6445"
+				y="23.8645"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="13.488491"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(1.780235837034 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vdf2f011aa40228f844dfa2ae"
+				src="glass/tick.png"
+				x="283.0330"
+				y="23.8770"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="19.806064"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(1.884955592154 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v923ffc10d310f7d269a156f5"
+				src="glass/tick.png"
+				x="305.4685"
+				y="24.3890"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="25.736561"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(1.989675347274 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="ve55e8560ec41b99dacc786e0"
+				src="glass/tick.png"
+				x="327.8775"
+				y="26.1805"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="31.325678"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(2.094395102393 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v43b20f54d621fcef7a1a82ed"
+				src="glass/tick.png"
+				x="349.8985"
+				y="30.6540"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="36.743849"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(2.199114857513 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v6effdb237f66bcdd42ed0801"
+				src="glass/tick.png"
+				x="370.2445"
+				y="39.9885"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="42.216839"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(2.303834612633 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v027fe7853db22fd0dfa46274"
+				src="glass/tick.png"
+				x="386.0115"
+				y="55.7555"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="47.783161"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(2.408554367752 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v64b9c3d800342e6850b8c9e7"
+				src="glass/tick.png"
+				x="395.3460"
+				y="76.1015"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="53.256151"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(2.513274122872 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v60b4ab8817bcd0390f45ab4c"
+				src="glass/tick.png"
+				x="399.8195"
+				y="98.1235"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="58.674322"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(2.617993877991 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vbfeae988d980dbe73a2fca90"
+				src="glass/tick.png"
+				x="401.6110"
+				y="120.5315"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="64.263439"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(2.722713633111 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v632340219b57f773e5419fe3"
+				src="glass/tick.png"
+				x="402.1230"
+				y="142.9670"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="70.193936"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(2.827433388231 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vcd210f8bdab3596da3fe09ac"
+				src="glass/tick.png"
+				x="402.1355"
+				y="165.3555"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="76.511509"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(2.932153143350 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v062d00bc466cb57a7cb2ac50"
+				src="glass/tick.png"
+				x="402.0415"
+				y="187.6925"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="83.161019"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.036872898470 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v6d502cbcfb9da03484d57fad"
+				src="glass/tick.png"
+				x="402.0000"
+				y="210.0000"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="90.000000"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.141592653590 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="ve102a9899c7ab19ee16585ce"
+				src="glass/tick.png"
+				x="402.0415"
+				y="232.3075"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-263.161019"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.246312408709 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v92f4ecbcc6d4ef55e0bf686a"
+				src="glass/tick.png"
+				x="402.1355"
+				y="254.6445"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-256.511509"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.351032163829 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vd8b3ab10d663f6734e23ae72"
+				src="glass/tick.png"
+				x="402.1230"
+				y="277.0330"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-250.193936"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.455751918949 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v72062d5fd0c8e7f18fcb4564"
+				src="glass/tick.png"
+				x="401.6110"
+				y="299.4685"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-244.263439"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.560471674068 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v961ad8be70c0453947b466c5"
+				src="glass/tick.png"
+				x="399.8195"
+				y="321.8775"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-238.674322"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.665191429188 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v9c3263edee25c8fcb4b914ef"
+				src="glass/tick.png"
+				x="395.3460"
+				y="343.8985"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-233.256151"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.769911184308 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v86e25ad3b1c34295b204525a"
+				src="glass/tick.png"
+				x="386.0115"
+				y="364.2445"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-227.783161"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.874630939427 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vd0623c513483c86a5968d82b"
+				src="glass/tick.png"
+				x="370.2445"
+				y="380.0115"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-222.216839"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(3.979350694547 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v1536645013483ccfad836409"
+				src="glass/tick.png"
+				x="349.8985"
+				y="389.3460"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-216.743849"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(4.084070449667 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vd7b6954b4a5cd28f135361b4"
+				src="glass/tick.png"
+				x="327.8775"
+				y="393.8195"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-211.325678"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(4.188790204786 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v1900a40e76dc691d8e84ad04"
+				src="glass/tick.png"
+				x="305.4685"
+				y="395.6110"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-205.736561"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(4.293509959906 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vfe849cbd9dbf939803e2eda7"
+				src="glass/tick.png"
+				x="283.0330"
+				y="396.1230"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-199.806064"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(4.398229715026 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vfc2fba73ac7b1c0356a9b02f"
+				src="glass/tick.png"
+				x="260.6445"
+				y="396.1355"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-193.488491"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(4.502949470145 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v65dab899246029b12916efff"
+				src="glass/tick.png"
+				x="238.3075"
+				y="396.0415"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-186.838981"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(4.607669225265 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v71c24a7b7e2414bc948289c1"
+				src="glass/tick.png"
+				x="216.0000"
+				y="396.0000"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-180.000000"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(4.712388980385 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vff6b8ca9543bb83a9da05b82"
+				src="glass/tick.png"
+				x="193.6925"
+				y="396.0415"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-173.161019"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(4.817108735504 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v8dba952cfc99b3eaefe0bf7e"
+				src="glass/tick.png"
+				x="171.3555"
+				y="396.1355"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-166.511509"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(4.921828490624 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v907d2f2656dcc67f41ca74d8"
+				src="glass/tick.png"
+				x="148.9670"
+				y="396.1230"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-160.193936"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.026548245744 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vadc8e6239ef708c3a2991201"
+				src="glass/tick.png"
+				x="126.5315"
+				y="395.6110"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-154.263439"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.131268000863 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v1533e76b9cedb15fca6bd376"
+				src="glass/tick.png"
+				x="104.1235"
+				y="393.8195"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-148.674322"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.235987755983 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v103ede24a1c4f4095214aa93"
+				src="glass/tick.png"
+				x="82.1015"
+				y="389.3460"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-143.256151"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.340707511103 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v920d1a902bce2b247efd3e8e"
+				src="glass/tick.png"
+				x="61.7555"
+				y="380.0115"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-137.783161"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.445427266222 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="ve377b072905d65127de1a349"
+				src="glass/tick.png"
+				x="45.9885"
+				y="364.2445"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-132.216839"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.550147021342 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v7b71e85b47660d68ced3c466"
+				src="glass/tick.png"
+				x="36.6539"
+				y="343.8985"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-126.743849"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.654866776462 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v2c8d54fa22991f59830c3f57"
+				src="glass/tick.png"
+				x="32.1806"
+				y="321.8775"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-121.325678"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.759586531581 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v711f9efb63c8b22fa92b8e59"
+				src="glass/tick.png"
+				x="30.3890"
+				y="299.4685"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-115.736561"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.864306286701 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v649b6db277ee5761c54fdf24"
+				src="glass/tick.png"
+				x="29.8771"
+				y="277.0330"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-109.806064"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(5.969026041821 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vdb5752f7f290dc031b8eea33"
+				src="glass/tick.png"
+				x="29.8645"
+				y="254.6445"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-103.488491"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(6.073745796940 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vf1ee7a88a163d8e6555d1bdf"
+				src="glass/tick.png"
+				x="29.9585"
+				y="232.3075"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-96.838981"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(6.178465552060 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v50f8bc6f2a30a8f87515b774"
+				src="glass/tick.png"
+				x="30.0000"
+				y="210.0000"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-90.000000"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(6.283185307180 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v2f65d67c746b83bd58c9a921"
+				src="glass/tick.png"
+				x="29.9585"
+				y="187.6925"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-83.161019"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(6.387905062299 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vec0143a61a6b7f44e171e68d"
+				src="glass/tick.png"
+				x="29.8645"
+				y="165.3555"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-76.511509"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(6.492624817419 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vd44c7bfd0495686adae635df"
+				src="glass/tick.png"
+				x="29.8771"
+				y="142.9670"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-70.193936"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(6.597344572539 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vf7009ba80cb80f6743ba6dd1"
+				src="glass/tick.png"
+				x="30.3890"
+				y="120.5315"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-64.263439"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(6.702064327658 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v01f81c41881967f7792ae4f3"
+				src="glass/tick.png"
+				x="32.1806"
+				y="98.1235"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-58.674322"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(6.806784082778 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v72a2d5fcf91b83499948f0b3"
+				src="glass/tick.png"
+				x="36.6539"
+				y="76.1015"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-53.256151"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(6.911503837898 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vf246dc1e0d7b7f8112001b40"
+				src="glass/tick.png"
+				x="45.9885"
+				y="55.7555"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-47.783161"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(7.016223593017 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v4740de4fd0a0cd7dadc3947c"
+				src="glass/tick.png"
+				x="61.7555"
+				y="39.9885"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-42.216839"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(7.120943348137 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="v6b802e86d8c0429b814bc27d"
+				src="glass/tick.png"
+				x="82.1015"
+				y="30.6540"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-36.743849"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(7.225663103257 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vf43f8f75e878bf1e729d5869"
+				src="glass/tick.png"
+				x="104.1225"
+				y="26.1805"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-31.325678"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(7.330382858376 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vd7ad83e63194e125c2e4b9f3"
+				src="glass/tick.png"
+				x="126.5315"
+				y="24.3890"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-25.736561"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(7.435102613496 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vb396f6492b2f6517ac61ca4e"
+				src="glass/tick.png"
+				x="148.9670"
+				y="23.8770"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-19.806064"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(7.539822368616 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vd33066f3742870e400e31a50"
+				src="glass/tick.png"
+				x="171.3555"
+				y="23.8645"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-13.488491"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(7.644542123735 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+			<Image
+				name="vc1cbb1473e3c462ddb4eb4c1"
+				src="glass/tick.png"
+				x="193.6925"
+				y="23.9585"
+				w="8"
+				h="20"
+				pivotX="4"
+				pivotY="10"
+				rotation="-6.838981"
+				alpha="35 + 220 * (0.5 + 0.5 * cos(7.749261878855 - #v9d3ff2da03505cab6ddd7997))"
+				antiAlias="true"
+				tint="@v5a19e3eadfd2374a6b376e0e"
+				tintmode="5" />
+		</Group>
+		<!-- Glyph số được giới hạn rõ ràng theo kích thước vẽ để tránh co giãn bất thường; tổng rộng 316. -->
+		<Group name="vd5e1ada833501d53f1921046">
+			<Image name="mythos_time_0" x="62" y="145" w="68" h="150" srcExp="'glass/time_' + @mythos_digit_family + ifelse(eq(int(#mythos_hour/10),0),'0',eq(int(#mythos_hour/10),1),'1',eq(int(#mythos_hour/10),2),'2',eq(int(#mythos_hour/10),3),'3',eq(int(#mythos_hour/10),4),'4',eq(int(#mythos_hour/10),5),'5',eq(int(#mythos_hour/10),6),'6',eq(int(#mythos_hour/10),7),'7',eq(int(#mythos_hour/10),8),'8','9') + '.png'" antiAlias="true" tint="@v5a19e3eadfd2374a6b376e0e" tintmode="5" />
+			<Image name="mythos_time_1" x="134" y="145" w="68" h="150" srcExp="'glass/time_' + @mythos_digit_family + ifelse(eq(#mythos_hour%10,0),'0',eq(#mythos_hour%10,1),'1',eq(#mythos_hour%10,2),'2',eq(#mythos_hour%10,3),'3',eq(#mythos_hour%10,4),'4',eq(#mythos_hour%10,5),'5',eq(#mythos_hour%10,6),'6',eq(#mythos_hour%10,7),'7',eq(#mythos_hour%10,8),'8','9') + '.png'" antiAlias="true" tint="@v5a19e3eadfd2374a6b376e0e" tintmode="5" />
+			<Image name="mythos_time_2" x="206" y="145" w="28" h="150" src="glass/time_dot.png" antiAlias="true" tint="@v5a19e3eadfd2374a6b376e0e" tintmode="5" />
+			<Image name="mythos_time_3" x="238" y="145" w="68" h="150" srcExp="'glass/time_' + @mythos_digit_family + ifelse(eq(int(#minute/10),0),'0',eq(int(#minute/10),1),'1',eq(int(#minute/10),2),'2',eq(int(#minute/10),3),'3',eq(int(#minute/10),4),'4',eq(int(#minute/10),5),'5',eq(int(#minute/10),6),'6',eq(int(#minute/10),7),'7',eq(int(#minute/10),8),'8','9') + '.png'" antiAlias="true" tint="@v5a19e3eadfd2374a6b376e0e" tintmode="5" />
+			<Image name="mythos_time_4" x="310" y="145" w="68" h="150" srcExp="'glass/time_' + @mythos_digit_family + ifelse(eq(#minute%10,0),'0',eq(#minute%10,1),'1',eq(#minute%10,2),'2',eq(#minute%10,3),'3',eq(#minute%10,4),'4',eq(#minute%10,5),'5',eq(#minute%10,6),'6',eq(#minute%10,7),'7',eq(#minute%10,8),'8','9') + '.png'" antiAlias="true" tint="@v5a19e3eadfd2374a6b376e0e" tintmode="5" />
+		</Group>
+		<Image
+			src="glass/glass_panel.png"
+			x="508"
+			y="0"
+			w="440"
+			h="440"
+			antiAlias="true" />
+		<!-- Tiêu đề co theo độ rộng văn bản thực tế; văn bản RTL do hệ thống định hình, dãy số được bảo vệ bằng ký tự cách ly hướng. -->
+		<Group
+			x="728"
+			y="68"
+			scale="min(1, 356 / max(1, #vd9b398733576a44fe00b5012.text_width))">
+			<Text
+				name="vd9b398733576a44fe00b5012"
+				x="0"
+				y="0"
+				align="center"
+				alignV="center"
+				textExp="@v89ff7645b27fa1c6c04a3da5"
+				size="31"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="185" />
+		</Group>
+		<!-- Lịch tháng bắt đầu từ Thứ Hai; tháng có 6 hàng sẽ tự thu nhỏ khoảng cách dòng. -->
+		<Group
+			x="#v08d45bf9c16a6ef783bf5514 + 0 * #vb0f273b978ab970d10e34b30"
+			y="123"
+			scale="min(1, 45 / max(1, #vbffae2ead3a37582288cbf6b.text_width))">
+			<Text
+				name="vbffae2ead3a37582288cbf6b"
+				x="0"
+				y="0"
+				align="center"
+				alignV="center"
+				textExp="@ve731796417646076b486bc30"
+				size="ifelse(eqs(@v02d86061e404205e46848f3d, 'en') + eqs(@v02d86061e404205e46848f3d, 'fr') + eqs(@v02d86061e404205e46848f3d, 'es') + eqs(@v02d86061e404205e46848f3d, 'es-419') + eqs(@v02d86061e404205e46848f3d, 'de') + eqs(@v02d86061e404205e46848f3d, 'pt') + eqs(@v02d86061e404205e46848f3d, 'pt-PT'), 20, 25)"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="245" />
+		</Group>
+		<Group
+			x="#v08d45bf9c16a6ef783bf5514 + 1 * #vb0f273b978ab970d10e34b30"
+			y="123"
+			scale="min(1, 45 / max(1, #vd572b37e1039521000e89c9d.text_width))">
+			<Text
+				name="vd572b37e1039521000e89c9d"
+				x="0"
+				y="0"
+				align="center"
+				alignV="center"
+				textExp="@v78a0f88a39b67dbc510555f4"
+				size="ifelse(eqs(@v02d86061e404205e46848f3d, 'en') + eqs(@v02d86061e404205e46848f3d, 'fr') + eqs(@v02d86061e404205e46848f3d, 'es') + eqs(@v02d86061e404205e46848f3d, 'es-419') + eqs(@v02d86061e404205e46848f3d, 'de') + eqs(@v02d86061e404205e46848f3d, 'pt') + eqs(@v02d86061e404205e46848f3d, 'pt-PT'), 20, 25)"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="245" />
+		</Group>
+		<Group
+			x="#v08d45bf9c16a6ef783bf5514 + 2 * #vb0f273b978ab970d10e34b30"
+			y="123"
+			scale="min(1, 45 / max(1, #vff72223a592ecfa49884dcc8.text_width))">
+			<Text
+				name="vff72223a592ecfa49884dcc8"
+				x="0"
+				y="0"
+				align="center"
+				alignV="center"
+				textExp="@v0f1fd90fd2c7892e137c726c"
+				size="ifelse(eqs(@v02d86061e404205e46848f3d, 'en') + eqs(@v02d86061e404205e46848f3d, 'fr') + eqs(@v02d86061e404205e46848f3d, 'es') + eqs(@v02d86061e404205e46848f3d, 'es-419') + eqs(@v02d86061e404205e46848f3d, 'de') + eqs(@v02d86061e404205e46848f3d, 'pt') + eqs(@v02d86061e404205e46848f3d, 'pt-PT'), 20, 25)"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="245" />
+		</Group>
+		<Group
+			x="#v08d45bf9c16a6ef783bf5514 + 3 * #vb0f273b978ab970d10e34b30"
+			y="123"
+			scale="min(1, 45 / max(1, #vf95a730a2818ff991a07f23a.text_width))">
+			<Text
+				name="vf95a730a2818ff991a07f23a"
+				x="0"
+				y="0"
+				align="center"
+				alignV="center"
+				textExp="@vc37eefd35c37faafab7432b8"
+				size="ifelse(eqs(@v02d86061e404205e46848f3d, 'en') + eqs(@v02d86061e404205e46848f3d, 'fr') + eqs(@v02d86061e404205e46848f3d, 'es') + eqs(@v02d86061e404205e46848f3d, 'es-419') + eqs(@v02d86061e404205e46848f3d, 'de') + eqs(@v02d86061e404205e46848f3d, 'pt') + eqs(@v02d86061e404205e46848f3d, 'pt-PT'), 20, 25)"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="245" />
+		</Group>
+		<Group
+			x="#v08d45bf9c16a6ef783bf5514 + 4 * #vb0f273b978ab970d10e34b30"
+			y="123"
+			scale="min(1, 45 / max(1, #v03d1d11c29feda174dfd4bd5.text_width))">
+			<Text
+				name="v03d1d11c29feda174dfd4bd5"
+				x="0"
+				y="0"
+				align="center"
+				alignV="center"
+				textExp="@v4a45de32c8b95ac50fc45778"
+				size="ifelse(eqs(@v02d86061e404205e46848f3d, 'en') + eqs(@v02d86061e404205e46848f3d, 'fr') + eqs(@v02d86061e404205e46848f3d, 'es') + eqs(@v02d86061e404205e46848f3d, 'es-419') + eqs(@v02d86061e404205e46848f3d, 'de') + eqs(@v02d86061e404205e46848f3d, 'pt') + eqs(@v02d86061e404205e46848f3d, 'pt-PT'), 20, 25)"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="245" />
+		</Group>
+		<Group
+			x="#v08d45bf9c16a6ef783bf5514 + 5 * #vb0f273b978ab970d10e34b30"
+			y="123"
+			scale="min(1, 45 / max(1, #v572fb1006086a3abeb6db31d.text_width))">
+			<Text
+				name="v572fb1006086a3abeb6db31d"
+				x="0"
+				y="0"
+				align="center"
+				alignV="center"
+				textExp="@v68c50f9042cc4c376d5d8460"
+				size="ifelse(eqs(@v02d86061e404205e46848f3d, 'en') + eqs(@v02d86061e404205e46848f3d, 'fr') + eqs(@v02d86061e404205e46848f3d, 'es') + eqs(@v02d86061e404205e46848f3d, 'es-419') + eqs(@v02d86061e404205e46848f3d, 'de') + eqs(@v02d86061e404205e46848f3d, 'pt') + eqs(@v02d86061e404205e46848f3d, 'pt-PT'), 20, 25)"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="145" />
+		</Group>
+		<Group
+			x="#v08d45bf9c16a6ef783bf5514 + 6 * #vb0f273b978ab970d10e34b30"
+			y="123"
+			scale="min(1, 45 / max(1, #v308c921962191386615cd36e.text_width))">
+			<Text
+				name="v308c921962191386615cd36e"
+				x="0"
+				y="0"
+				align="center"
+				alignV="center"
+				textExp="@v750b60eaa27a962b7620730f"
+				size="ifelse(eqs(@v02d86061e404205e46848f3d, 'en') + eqs(@v02d86061e404205e46848f3d, 'fr') + eqs(@v02d86061e404205e46848f3d, 'es') + eqs(@v02d86061e404205e46848f3d, 'es-419') + eqs(@v02d86061e404205e46848f3d, 'de') + eqs(@v02d86061e404205e46848f3d, 'pt') + eqs(@v02d86061e404205e46848f3d, 'pt-PT'), 20, 25)"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="145" />
+		</Group>
+		<Group visibility="1 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 0)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 0) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 1" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 0)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 0) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 1)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 0)%7) }= 5, 145, 255)"
+				visibility="#date!=1" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 0)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 0) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 1)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 1" />
+		</Group>
+		<Group visibility="2 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 1)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 1) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 2" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 1)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 1) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 2)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 1)%7) }= 5, 145, 255)"
+				visibility="#date!=2" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 1)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 1) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 2)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 2" />
+		</Group>
+		<Group visibility="3 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 2)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 2) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 3" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 2)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 2) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 3)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 2)%7) }= 5, 145, 255)"
+				visibility="#date!=3" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 2)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 2) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 3)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 3" />
+		</Group>
+		<Group visibility="4 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 3)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 3) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 4" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 3)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 3) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 4)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 3)%7) }= 5, 145, 255)"
+				visibility="#date!=4" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 3)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 3) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 4)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 4" />
+		</Group>
+		<Group visibility="5 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 4)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 4) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 5" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 4)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 4) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 5)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 4)%7) }= 5, 145, 255)"
+				visibility="#date!=5" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 4)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 4) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 5)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 5" />
+		</Group>
+		<Group visibility="6 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 5)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 5) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 6" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 5)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 5) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 6)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 5)%7) }= 5, 145, 255)"
+				visibility="#date!=6" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 5)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 5) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 6)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 6" />
+		</Group>
+		<Group visibility="7 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 6)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 6) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 7" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 6)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 6) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 7)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 6)%7) }= 5, 145, 255)"
+				visibility="#date!=7" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 6)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 6) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 7)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 7" />
+		</Group>
+		<Group visibility="8 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 7)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 7) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 8" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 7)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 7) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 8)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 7)%7) }= 5, 145, 255)"
+				visibility="#date!=8" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 7)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 7) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 8)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 8" />
+		</Group>
+		<Group visibility="9 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 8)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 8) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 9" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 8)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 8) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 9)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 8)%7) }= 5, 145, 255)"
+				visibility="#date!=9" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 8)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 8) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 9)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 9" />
+		</Group>
+		<Group visibility="10 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 9)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 9) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 10" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 9)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 9) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 10)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 9)%7) }= 5, 145, 255)"
+				visibility="#date!=10" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 9)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 9) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 10)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 10" />
+		</Group>
+		<Group visibility="11 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 10)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 10) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 11" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 10)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 10) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 11)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 10)%7) }= 5, 145, 255)"
+				visibility="#date!=11" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 10)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 10) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 11)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 11" />
+		</Group>
+		<Group visibility="12 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 11)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 11) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 12" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 11)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 11) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 12)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 11)%7) }= 5, 145, 255)"
+				visibility="#date!=12" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 11)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 11) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 12)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 12" />
+		</Group>
+		<Group visibility="13 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 12)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 12) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 13" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 12)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 12) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 13)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 12)%7) }= 5, 145, 255)"
+				visibility="#date!=13" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 12)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 12) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 13)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 13" />
+		</Group>
+		<Group visibility="14 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 13)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 13) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 14" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 13)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 13) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 14)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 13)%7) }= 5, 145, 255)"
+				visibility="#date!=14" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 13)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 13) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 14)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 14" />
+		</Group>
+		<Group visibility="15 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 14)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 14) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 15" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 14)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 14) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 15)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 14)%7) }= 5, 145, 255)"
+				visibility="#date!=15" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 14)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 14) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 15)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 15" />
+		</Group>
+		<Group visibility="16 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 15)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 15) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 16" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 15)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 15) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 16)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 15)%7) }= 5, 145, 255)"
+				visibility="#date!=16" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 15)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 15) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 16)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 16" />
+		</Group>
+		<Group visibility="17 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 16)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 16) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 17" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 16)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 16) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 17)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 16)%7) }= 5, 145, 255)"
+				visibility="#date!=17" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 16)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 16) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 17)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 17" />
+		</Group>
+		<Group visibility="18 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 17)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 17) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 18" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 17)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 17) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 18)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 17)%7) }= 5, 145, 255)"
+				visibility="#date!=18" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 17)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 17) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 18)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 18" />
+		</Group>
+		<Group visibility="19 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 18)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 18) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 19" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 18)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 18) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 19)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 18)%7) }= 5, 145, 255)"
+				visibility="#date!=19" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 18)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 18) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 19)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 19" />
+		</Group>
+		<Group visibility="20 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 19)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 19) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 20" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 19)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 19) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 20)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 19)%7) }= 5, 145, 255)"
+				visibility="#date!=20" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 19)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 19) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 20)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 20" />
+		</Group>
+		<Group visibility="21 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 20)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 20) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 21" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 20)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 20) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 21)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 20)%7) }= 5, 145, 255)"
+				visibility="#date!=21" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 20)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 20) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 21)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 21" />
+		</Group>
+		<Group visibility="22 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 21)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 21) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 22" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 21)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 21) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 22)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 21)%7) }= 5, 145, 255)"
+				visibility="#date!=22" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 21)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 21) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 22)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 22" />
+		</Group>
+		<Group visibility="23 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 22)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 22) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 23" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 22)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 22) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 23)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 22)%7) }= 5, 145, 255)"
+				visibility="#date!=23" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 22)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 22) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 23)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 23" />
+		</Group>
+		<Group visibility="24 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 23)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 23) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 24" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 23)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 23) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 24)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 23)%7) }= 5, 145, 255)"
+				visibility="#date!=24" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 23)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 23) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 24)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 24" />
+		</Group>
+		<Group visibility="25 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 24)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 24) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 25" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 24)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 24) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 25)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 24)%7) }= 5, 145, 255)"
+				visibility="#date!=25" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 24)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 24) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 25)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 25" />
+		</Group>
+		<Group visibility="26 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 25)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 25) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 26" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 25)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 25) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 26)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 25)%7) }= 5, 145, 255)"
+				visibility="#date!=26" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 25)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 25) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 26)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 26" />
+		</Group>
+		<Group visibility="27 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 26)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 26) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 27" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 26)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 26) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 27)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 26)%7) }= 5, 145, 255)"
+				visibility="#date!=27" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 26)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 26) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 27)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 27" />
+		</Group>
+		<Group visibility="28 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 27)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 27) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 28" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 27)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 27) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 28)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 27)%7) }= 5, 145, 255)"
+				visibility="#date!=28" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 27)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 27) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 28)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 28" />
+		</Group>
+		<Group visibility="29 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 28)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 28) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 29" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 28)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 28) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 29)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 28)%7) }= 5, 145, 255)"
+				visibility="#date!=29" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 28)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 28) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 29)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 29" />
+		</Group>
+		<Group visibility="30 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 29)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 29) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 30" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 29)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 29) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 30)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 29)%7) }= 5, 145, 255)"
+				visibility="#date!=30" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 29)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 29) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 30)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 30" />
+		</Group>
+		<Group visibility="31 {= #v88a3daf9aeda4306a2483724">
+			<Circle
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 30)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 30) / 7) * #v193d37a77f93992f2d001623"
+				r="23"
+				fillColor="@v5a19e3eadfd2374a6b376e0e"
+				visibility="#date == 31" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 30)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 30) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 31)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v5a19e3eadfd2374a6b376e0e"
+				alpha="ifelse(((#v23d15f0398b63f8734a4230c + 30)%7) }= 5, 145, 255)"
+				visibility="#date!=31" />
+			<Text
+				x="#v08d45bf9c16a6ef783bf5514 + ((#v23d15f0398b63f8734a4230c + 30)%7) * #vb0f273b978ab970d10e34b30"
+				y="#ve90b22864b25a4ca4d987982 + int((#v23d15f0398b63f8734a4230c + 30) / 7) * #v193d37a77f93992f2d001623"
+				align="center"
+				alignV="center"
+				textExp="formatFloat('%.0f', 31)"
+				size="26"
+				fontFamily="sans-serif-medium"
+				color="@v938b6c1cb70c18b39fc5df0a"
+				visibility="#date == 31" />
+		</Group>
+		<!-- 
+		<Text x="220" y="474" align="center" alignV="center" textExp="@vcb1b20c8e3656999bd9a23c0" size="28" color="@v5a19e3eadfd2374a6b376e0e"/>
+		<Text x="728" y="474" align="center" alignV="center" textExp="@vc364120ef0bfa8642b503632" size="28" color="@v5a19e3eadfd2374a6b376e0e"/> -->
+		<Button
+			name="clock_button"
+			x="0"
+			y="0"
+			w="440"
+			h="440"
+			haptic="true">
+			<Triggers>
+				<Trigger action="up">
+					<IntentCommand
+						action="android.intent.action.MAIN"
+						package="com.android.deskclock"
+						class="com.android.deskclock.DeskClockTabActivity" />
+				</Trigger>
+			</Triggers>
+		</Button>
+		<Button
+			name="v7dc25893368984e343b21b51"
+			x="508"
+			y="0"
+			w="440"
+			h="440"
+			haptic="true">
+			<Triggers>
+				<Trigger action="up">
+					<IntentCommand
+						action="android.intent.action.MAIN"
+						package="com.android.calendar"
+						class="com.android.calendar.AllInOneActivity" />
+				</Trigger>
+			</Triggers>
+		</Button>
+	</Group>
+</Clock>
